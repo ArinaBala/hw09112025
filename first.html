@@ -1,64 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1</title>
+    <meta charset="utf-8" />
+    <title>Получение прогноза погоды</title>
     <style>
+       
         body {
-            text-align: center;
-            font-family: Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 50%);
+            color: #222;
+            margin: 20px;
         }
 
-        img {
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        #controls {
+            margin: 12px 0;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        input#cityInput {
+            font-size: 18px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #cfd8e3;
+            min-width: 220px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        button#getWeatherBtn {
+            font-size: 18px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(180deg,#4da3ff,#2b82e6);
+            color: white;
+        }
+
+        #card {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(38,75,120,0.08);
+            background: white;
+            display: inline-block;
+            min-width: 300px;
+        }
+
+        #city {
+            font-weight: 700;
+            color: #1b3a72;
+            font-size: 20px;
             display: block;
-            margin: 20px auto;
-            max-width: 80%;
+            margin-bottom: 6px;
         }
 
-        button {
-            margin: 5px;
-            padding: 10px 20px;
-            font-size: 16px;
-            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-            background-color: rgb(240, 236, 236);
-            border-color: cornflowerblue;
-            text-align: center;
+        #weather {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-bottom: 8px;
         }
+
+        #sunrise, #sunset {
+            font-size: 16px;
+            color: #4a5568;
+            margin-top: 6px;
+        }
+
+        img#img {
+            vertical-align: middle;
+            width: 60px;
+            height: 60px;
+            margin-left: 10px;
+        }
+
+        .label {
+            color: #667085;
+            font-size: 14px;
+        }
+
+
     </style>
 </head>
+
 <body>
+    <h1>Прогноз погоды</h1>
 
-    <img src="images/5.gif" name="picture" id="picture" />
-
-    <div>
-        <button id="prevBtn"><- Prev</button>
-        <button id="nextBtn">Next -></button>
+    <div id="controls">
+        <input id="cityInput" placeholder="Введи название города (например: Kyiv)" value="lvov" />
+        <button id="getWeatherBtn">Показать погоду</button>
     </div>
 
-    <script type="text/javascript">
-        let locations = ["images/1.gif", "images/2.gif", "images/3.gif", "images/4.gif"];
-        let currentImage = 0;
+    <div id="card">
+        <span id="city"></span>
+        <div id="weather"></div>
+        <img id="img" alt="icon" />
+        <div id="sunrise"></div>
+        <div id="sunset"></div>
+    </div>
 
-        function nextImage() {
-            currentImage++;
-            if (currentImage == locations.length) 
-            currentImage = 0;
-            document.images["picture"].src = locations[currentImage];
-        }
-
-        function prevImage() {
-            currentImage--;
-            if (currentImage < 0) 
-            currentImage = locations.length - 1;
-            document.images["picture"].src = locations[currentImage];
-        }
-
-        
-        document.getElementById("nextBtn").addEventListener("click", nextImage);
-        document.getElementById("prevBtn").addEventListener("click", prevImage);
-    </script>
-
+    <script src="./script.js"></script>
 </body>
-</html>
 
+</html>
